@@ -1,0 +1,106 @@
+HOOKS:
+->Hooks are special functions in React that allow us to use state and other React features inside functional components.
+->They were introduced in React 16.8.
+->Before Hooks, features like state, lifecycle methods, and refs were only available in class components. 
+->Hooks made it possible to use all these features in functional components.
+
+Hooks are used to:
+*Use State in Functional Components:-
+Earlier, state was possible only in class components. Hooks allow state in functions.
+*Simplify Code:-
+Hooks reduce boilerplate code and make components easier to read and maintain.
+*Reuse Logic Easily:-
+Logic can be reused using custom hooks without changing component structure.
+*Avoid Class Components:-
+No need to use this, constructors, or lifecycle methods.
+*Better Performance Optimization:-
+Hooks like useMemo and useCallback help prevent unnecessary re-renders.
+*Improved Readability:-
+Code becomes cleaner and more organized.
+*Easy Testing:-
+Functional components with hooks are easier to test.
+
+EXAMPLE:USEmeMO
+
+import React, { useState, useMemo } from "react";
+
+function UseMemoExample() {
+  const [count, setCount] = useState(0);
+  const [number, setNumber] = useState(5);
+
+  const expensiveCalculation = (num) => {
+    console.log("Calculating...");
+    for (let i = 0; i < 1000000000; i++) {}
+    return num * 2;
+  };
+
+  const result = useMemo(() => {
+    return expensiveCalculation(number);
+  }, [number]);
+
+  return (
+    <div>
+      <h2>useMemo Example</h2>
+      <p>Result: {result}</p>
+      <button onClick={() => setCount(count + 1)}>
+        Re-render ({count})
+      </button>
+    </div>
+  );
+}
+
+export default UseMemoExample;
+
+
+useCallback
+
+import React, { useState, useCallback } from "react";
+
+function Child({ onClick }) {
+  console.log("Child re-rendered");
+  return <button onClick={onClick}>Click Child</button>;
+}
+
+function UseCallbackExample() {
+  const [count, setCount] = useState(0);
+
+  const handleClick = useCallback(() => {
+    console.log("Button clicked");
+  }, []);
+
+  return (
+    <div>
+      <h2>useCallback Example</h2>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increase</button>
+      <Child onClick={handleClick} />
+    </div>
+  );
+}
+
+export default UseCallbackExample;
+
+
+useRef
+
+import React, { useRef } from "react";
+
+function UseRefExample() {
+  const inputRef = useRef(null);
+
+  const focusInput = () => {
+    inputRef.current.focus();
+    inputRef.current.style.backgroundColor = "lightyellow";
+  };
+
+  return (
+    <div>
+      <h2>useRef Example</h2>
+      <input ref={inputRef} type="text" placeholder="Enter text" />
+      <br /><br />
+      <button onClick={focusInput}>Focus Input</button>
+    </div>
+  );
+}
+
+export default UseRefExample;
